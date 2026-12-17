@@ -56,7 +56,7 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
 }
 *{box-sizing:border-box}
 html{scroll-behavior:auto;scroll-padding-top:68px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
-body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--text);overflow-x:clip;overscroll-behavior-y:none}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--text)}
 h1,h2,h3,p,figure,ol,ul{margin:0}
 h1,h2,h3{font-family:var(--display);text-transform:uppercase;font-weight:700;line-height:1.02}
 h2{font-size:clamp(40px,7.4vw,84px);letter-spacing:-.01em}
@@ -124,6 +124,8 @@ body.lock{overflow:hidden}
 @media(max-height:720px){#hero h1{font-size:clamp(52px,13.5vw,120px)}.dates{margin-top:14px}}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;list-style:none;padding:0}
 .pills li{border:1px solid rgba(247,239,219,.55);padding:7px 12px;font-size:14px;font-weight:600;border-radius:2px;background:rgba(15,33,43,.35)}
+.pm{display:none}
+@media(max-width:899px){#hero{height:100vh;height:100svh}.late{display:none}.pd{display:none}.pm{display:inline}}
 .late{position:absolute;left:0;right:0;bottom:calc(14vh);padding:0 calc(var(--pad) + 8px);z-index:4;opacity:0}
 .late p{max-width:21ch;font:700 clamp(30px,6vw,60px)/1.06 var(--display);text-transform:uppercase;text-shadow:0 3px 26px rgba(15,33,43,.7)}
 .hint{position:absolute;right:calc(var(--pad) + 8px);bottom:calc(26px + env(safe-area-inset-bottom));z-index:4;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.9}
@@ -327,7 +329,7 @@ footer a{text-underline-offset:2px}
     <div class="grain" aria-hidden="true"></div>
     <div class="frame" aria-hidden="true"></div>
     <div class="hero-txt" id="heroTxt">
-      <p class="pre">Settimana bianca</p>
+      <p class="pre"><span class="pd">Settimana bianca</span><span class="pm">Sei giorni a Campiglio</span></p>
       <h1><span>Madonna di</span><span>Campiglio</span></h1>
       <p class="dates">12 – 17 marzo 2027</p>
       <div class="deal"><div><b>980 €</b><span>camera doppia</span></div><div><b>960 €</b><span>camera tripla</span></div><div class="acc"><b>350 €</b><span>acconto entro il 31 dicembre 2026</span></div></div>
@@ -512,8 +514,8 @@ function frame(){
   const y=scrollY,vh=innerHeight,max=document.documentElement.scrollHeight-vh;
   bar.style.transform='scaleX('+(max>0?y/max:0)+')';
   const hh=hero.offsetHeight-vh;
-  top.classList.toggle('solid',y>hh-70);
-  if(y<=hero.offsetHeight+50&&!rm.matches){
+  top.classList.toggle('solid',y>Math.max(hh,vh*.5)-70);
+  if(hh>10&&y<=hero.offsetHeight+50&&!rm.matches){
     const p=clamp(y/hh,0,1);
     photo.style.transform='scale('+(1.22-.2*p)+') translateY('+(-p*3)+'%)';
     txt.style.transform='translateY('+(-p*90)+'px)';
