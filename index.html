@@ -7,6 +7,22 @@
 <meta name="description" content="12–17 marzo 2027 · Tutte le informazioni sul viaggio: hotel, cene, skipass, noleggio, corsi e quote.">
 <meta name="theme-color" content="#172d3a">
 <script>
+if(/[?&]debug=1/.test(location.search)){(function(){
+  var L=[],t0=Date.now();function log(m){L.push(((Date.now()-t0)/1000).toFixed(1)+'s '+m);render()}
+  var box;function render(){if(!box&&document.body){box=document.createElement('pre');box.style.cssText='position:fixed;left:0;right:0;bottom:0;max-height:55vh;overflow:auto;margin:0;padding:8px;background:#000;color:#0f0;font:10px/1.3 monospace;z-index:99999;white-space:pre-wrap;pointer-events:none';document.body.appendChild(box)}if(box)box.textContent=L.slice(-26).join('\n')}
+  function st(){var e=new Error().stack||'';return e.split('\n').slice(2,4).join(' | ').replace(/https?:\/\/[^ ]*\//g,'')}
+  ['scrollTo','scrollBy','scroll'].forEach(function(n){var o=window[n];window[n]=function(){if(!window.__up)log(n+'('+[].slice.call(arguments).map(function(a){return typeof a==='object'?JSON.stringify(a):a}).join(',')+') '+st());return o.apply(this,arguments)}});
+  var si=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(){log('scrollIntoView '+(this.id||this.className)+' '+st());return si.apply(this,arguments)};
+  var fo=HTMLElement.prototype.focus;HTMLElement.prototype.focus=function(){log('focus '+(this.id||this.tagName)+' '+st());return fo.apply(this,arguments)};
+  addEventListener('scroll',function(){log('scroll y='+Math.round(scrollY))},{passive:true});
+  var nav=(performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
+  log('UA '+navigator.userAgent);log('nav='+nav.type+' hash='+location.hash+' restor='+history.scrollRestoration+' h='+innerHeight+' w='+innerWidth);
+  document.addEventListener('DOMContentLoaded',function(){log('DOMready y='+Math.round(scrollY)+' H='+document.documentElement.scrollHeight)});
+  addEventListener('load',function(){log('load y='+Math.round(scrollY)+' H='+document.documentElement.scrollHeight)});
+  [500,1500,3500].forEach(function(t){setTimeout(function(){log('t y='+Math.round(scrollY)+' H='+document.documentElement.scrollHeight)},t)});
+})()}
+</script>
+<script>
 try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
 (function(){
   var used=false,t0=Date.now(),hash=location.hash;
@@ -14,7 +30,7 @@ try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e
   ['touchstart','touchmove','wheel','keydown','mousedown'].forEach(function(ev){addEventListener(ev,mark,{passive:true,once:true})});
   function up(){
     if(used||hash)return;
-    try{window.scrollTo(0,0)}catch(e){}
+    window.__up=1;try{window.scrollTo(0,0)}catch(e){}window.__up=0;
     if(document.documentElement)document.documentElement.scrollTop=0;
     if(document.body)document.body.scrollTop=0;
   }
