@@ -263,9 +263,6 @@ figcaption a{text-underline-offset:2px}
 footer{background:var(--ink2);color:#e8d9be;padding:44px 0 calc(44px + env(safe-area-inset-bottom));font-size:13.5px;line-height:1.6}
 footer .mark{font-size:30px;color:var(--cream);display:block}
 footer p{margin-top:10px;max-width:78ch}
-.share{margin-top:18px;border:1px solid #f7efdb88;background:transparent;color:var(--cream);border-radius:3px;min-height:46px;padding:0 18px;font-weight:600;font-size:15px}
-.share:hover{background:var(--red);border-color:var(--red)}
-#shareFb{display:inline-block;margin-left:12px}
 footer a{text-underline-offset:2px}
 
 /* ---------- visualizzatore foto ---------- */
@@ -476,7 +473,6 @@ footer a{text-underline-offset:2px}
   <div class="wrap">
     <span class="mark">Madonna di Campiglio 2027</span>
     <p>Dolomiti di Brenta · 12–17 marzo 2027. Disponibilità e servizi da confermare: le condizioni e i dettagli definitivi saranno comunicati dagli organizzatori.</p>
-    <button class="share" id="share" type="button">Condividi il link</button><span id="shareFb" aria-live="polite"></span>
     <p>Foto di repertorio: non rappresentano condizioni della neve o disponibilità future.</p>
   </div>
 </footer>
@@ -623,13 +619,6 @@ sizeSnow();runSnow();
 addEventListener('resize',sizeSnow);
 new IntersectionObserver(es=>{visible=es[0].isIntersecting;runSnow()}).observe(hero);
 document.addEventListener('visibilitychange',()=>{visible=!document.hidden;runSnow()});
-
-/* ---- condividi ---- */
-$('share').addEventListener('click',async()=>{
-  const fb=$('shareFb'),data={title:document.title,text:'Madonna di Campiglio, 12–17 marzo 2027',url:location.href.split('#')[0]};
-  if(navigator.share){try{await navigator.share(data);return}catch(e){if(e.name==='AbortError')return}}
-  try{await navigator.clipboard.writeText(data.url);fb.textContent='Link copiato.'}catch{fb.textContent='Copia il link dalla barra degli indirizzi.'}
-});
 
 /* ---- visualizzatore foto ---- */
 const lb=$('lb'),lbImg=$('lbImg'),lbCap=$('lbCap'),lbCount=$('lbCount'),stage=$('lbStage');
