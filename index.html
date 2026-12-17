@@ -314,7 +314,7 @@ footer a{text-underline-offset:2px}
       <h1><span>Madonna di</span><span>Campiglio</span></h1>
       <p class="dates">12 – 17 marzo 2027</p>
       <div class="deal"><div><b>980 €</b><span>camera doppia</span></div><div><b>960 €</b><span>camera tripla</span></div><div class="acc"><b>350 €</b><span>acconto entro il 31 dicembre 2026</span></div></div>
-      <ul class="pills"><li>5 notti</li><li>5 cene</li><li>Skipass 5 giorni</li><li>Noleggio</li></ul>
+      <ul class="pills"><li>5 notti</li><li>5 cene</li><li>Skipass 5 giorni</li><li>Noleggio 5 giorni</li></ul>
     </div>
     <div class="late" id="heroLate"><p>Sei giorni a Campiglio.</p></div>
     <div class="hint" id="hint" aria-hidden="true">Scorri</div>
@@ -341,7 +341,7 @@ footer a{text-underline-offset:2px}
     <div class="fact rv"><b>5</b><span>notti in hotel 4 stelle</span></div>
     <div class="fact rv d1"><b>5</b><span>cene incluse</span></div>
     <div class="fact rv d2"><b>5</b><span>giorni di skipass</span></div>
-    <div class="fact rv d3"><b>1</b><span>quota con noleggio compreso</span></div>
+    <div class="fact rv d3"><b>5</b><span>giorni di noleggio attrezzatura incluso</span></div>
   </div>
 </section>
 
@@ -469,8 +469,11 @@ footer a{text-underline-offset:2px}
 <script>
 document.documentElement.classList.add('js');
 if('scrollRestoration' in history)history.scrollRestoration='manual';
-if(!location.hash)scrollTo(0,0);
-addEventListener('pageshow',()=>{if(!location.hash)scrollTo(0,0)});
+(()=>{let used=false;
+['touchstart','wheel','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>{used=true},{once:true,passive:true}));
+const up=()=>{if(!used&&!location.hash)scrollTo({top:0,left:0,behavior:'instant'})};
+up();addEventListener('load',up);addEventListener('pageshow',up);
+[0,100,300,700,1500].forEach(t=>setTimeout(up,t));})();
 (()=>{
 const $=id=>document.getElementById(id);
 const rm=matchMedia('(prefers-reduced-motion: reduce)');
