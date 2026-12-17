@@ -6,6 +6,23 @@
 <title>Madonna di Campiglio 2027</title>
 <meta name="description" content="12–17 marzo 2027 · Tutte le informazioni sul viaggio: hotel, cene, skipass, noleggio, corsi e quote.">
 <meta name="theme-color" content="#172d3a">
+<script>
+try{if('scrollRestoration' in history)history.scrollRestoration='manual'}catch(e){}
+(function(){
+  var used=false,t0=Date.now(),hash=location.hash;
+  function mark(){used=true}
+  ['touchstart','touchmove','wheel','keydown','mousedown'].forEach(function(ev){addEventListener(ev,mark,{passive:true,once:true})});
+  function up(){
+    if(used||hash)return;
+    try{window.scrollTo(0,0)}catch(e){}
+    if(document.documentElement)document.documentElement.scrollTop=0;
+    if(document.body)document.body.scrollTop=0;
+  }
+  function loop(){up();if(!used&&Date.now()-t0<3000)requestAnimationFrame(loop)}
+  loop();
+  addEventListener('load',up);addEventListener('pageshow',up);addEventListener('resize',up);
+})();
+</script>
 <link rel="canonical" href="https://radiofedex.github.io/madonna-di-campiglio-2027/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="it_IT">
@@ -38,7 +55,7 @@
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:68px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:auto;scroll-padding-top:68px;-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased}
 body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--text);overflow-x:clip;overscroll-behavior-y:none}
 h1,h2,h3,p,figure,ol,ul{margin:0}
 h1,h2,h3{font-family:var(--display);text-transform:uppercase;font-weight:700;line-height:1.02}
@@ -468,12 +485,8 @@ footer a{text-underline-offset:2px}
 
 <script>
 document.documentElement.classList.add('js');
-if('scrollRestoration' in history)history.scrollRestoration='manual';
-(()=>{let used=false;
-['touchstart','wheel','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>{used=true},{once:true,passive:true}));
-const up=()=>{if(!used&&!location.hash)scrollTo({top:0,left:0,behavior:'instant'})};
-up();addEventListener('load',up);addEventListener('pageshow',up);
-[0,100,300,700,1500].forEach(t=>setTimeout(up,t));})();
+setTimeout(function(){document.documentElement.style.scrollBehavior='smooth'},3200);
+
 (()=>{
 const $=id=>document.getElementById(id);
 const rm=matchMedia('(prefers-reduced-motion: reduce)');
