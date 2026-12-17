@@ -96,6 +96,15 @@ body.lock{overflow:hidden}
 #hero h1 span{display:block}
 .dates{font:700 clamp(20px,3.4vw,36px)/1.1 var(--display);letter-spacing:.04em;text-transform:uppercase;margin-top:22px;display:flex;align-items:center;gap:14px}
 .dates:before{content:"";width:44px;height:3px;background:var(--red);flex:none}
+.deal{display:grid;grid-template-columns:1fr 1fr;margin-top:16px;width:min(100%,380px);background:var(--cream);color:var(--ink);align-self:flex-start;border-radius:2px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.deal div{padding:10px 14px;border-right:2px dashed var(--line);display:flex;flex-direction:column;justify-content:center}
+.deal div:nth-child(2){border-right:0}.deal .acc{grid-column:1/-1;background:var(--red);color:var(--cream);border-right:0;flex-direction:row;align-items:center;gap:12px}
+.deal b{white-space:nowrap;font:700 clamp(26px,5vw,38px)/1 var(--display)}
+.deal span{font-size:12.5px;font-weight:600;line-height:1.25;max-width:15ch}
+.deal .acc span{max-width:none}
+@media(max-width:599px){.hero-txt .pills{display:none}}
+@media(min-width:600px){.deal{grid-template-columns:auto auto auto;width:auto}.deal .acc{grid-column:auto}}
+@media(max-height:720px){#hero h1{font-size:clamp(52px,13.5vw,120px)}.dates{margin-top:14px}}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;list-style:none;padding:0}
 .pills li{border:1px solid rgba(247,239,219,.55);padding:7px 12px;font-size:14px;font-weight:600;border-radius:2px;background:rgba(15,33,43,.35)}
 .late{position:absolute;left:0;right:0;bottom:calc(14vh);padding:0 calc(var(--pad) + 8px);z-index:4;opacity:0}
@@ -304,9 +313,10 @@ footer a{text-underline-offset:2px}
       <p class="pre">Settimana bianca</p>
       <h1><span>Madonna di</span><span>Campiglio</span></h1>
       <p class="dates">12 – 17 marzo 2027</p>
+      <div class="deal"><div><b>980 €</b><span>camera doppia</span></div><div><b>960 €</b><span>camera tripla</span></div><div class="acc"><b>350 €</b><span>acconto entro il 31 dicembre 2026</span></div></div>
       <ul class="pills"><li>5 notti</li><li>5 cene</li><li>Skipass 5 giorni</li><li>Noleggio</li></ul>
     </div>
-    <div class="late" id="heroLate"><p>Cinque giorni sulle piste delle Dolomiti di Brenta.</p></div>
+    <div class="late" id="heroLate"><p>Sei giorni a Campiglio.</p></div>
     <a class="credit" href="https://commons.wikimedia.org/wiki/File:Madonna_di_campiglio.jpg" target="_blank" rel="noopener">Foto: Marypozzi · CC BY 3.0</a>
     <div class="hint" id="hint" aria-hidden="true">Scorri</div>
     <div class="ridge" aria-hidden="true"><svg viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="currentColor" d="M0 90V58l90-24 70 18 120-46 80 40 110-36 90 32 120-52 100 44 90-22 120 40 100-38 90 30 110-34 120 42V90z"/></svg></div>
@@ -360,8 +370,7 @@ footer a{text-underline-offset:2px}
       </div>
     </div>
     <div class="perks rv">
-      <div class="perks-title" style="padding-top:22px">Agevolazioni previste</div>
-      <details class="perk"><summary>Sconti rifugi</summary><p>Agevolazioni previste nei rifugi. Locali aderenti e percentuali da confermare.</p></details>
+      <div class="perks-title" style="padding-top:22px">Agevolazione prevista</div>
       <details class="perk"><summary>Sconto lezioni</summary><p>Agevolazioni previste per le lezioni sulla neve. Scuola, orari e condizioni da confermare.</p></details>
     </div>
   </div>
